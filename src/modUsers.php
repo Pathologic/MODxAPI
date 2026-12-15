@@ -212,7 +212,6 @@ class modUsers extends MODxAPI
      */
     public function edit($id)
     {
-        $id = (int)$id;
         if ($this->getUserId($id) != $id) {
             $this->close();
             $this->markAllEncode();
