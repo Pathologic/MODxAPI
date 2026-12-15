@@ -212,9 +212,7 @@ class modUsers extends MODxAPI
      */
     public function edit($id)
     {
-        if (!is_int($id)) {
-            $id = is_scalar($id) ? trim($id) : '';
-        }
+        $id = (int)$id;
         if ($this->getUserId($id) != $id) {
             $this->close();
             $this->markAllEncode();
@@ -227,7 +225,7 @@ class modUsers extends MODxAPI
                 if (empty($this->field['internalKey'])) {
                     $this->id = null;
                 } else {
-                    $this->id = $this->field['id'];
+                    $this->id = (int)$this->field['id'];
                 }
                 $this->loadUserSettings();
                 $this->loadUserTVs();
